@@ -1,0 +1,12 @@
+{
+  "name": "felipi-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfólio interativo de Felipi Guimarães com efeitos em WebGL, Three.js e suíte automatizada em Node.js.",
+  "scripts": {
+    "audit:assets": "node tools/audit-assets.mjs",
+    "test:syntax": "node --check src/data/portfolio.js && node --check src/js/app.js && node --check src/js/neural-map.js && node --check src/js/bg-futuristic-webgl.js && node --check src/js/portal-warp-webgl.js && node --check src/js/neural-webgl.js",
+    "test:e2e": "node tools/verify-site.mjs",
+    "test": "node tools/audit-assets.mjs && node tools/verify-site.mjs"
+  }
+}

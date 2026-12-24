@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Felipi Guimarães — Engenheiro de Software</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2">
+  <meta
+    name="description"
+    content="Portfólio pessoal de Felipi Guimarães, Engenheiro de Software. Experiência em liderança operacional (Claro Brasil), graduado AWS re/Start e projetos com Python, Java, Lua, MySQL, UI/UX e Machine Learning."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Felipi Guimarães — Engenheiro de Software">
+  <meta
+    property="og:description"
+    content="Portfólio interativo em rede neural de Felipi Guimarães: Back-End, Python, Automação, Cloud AWS, Liderança Operacional e UI/UX."
+  >
+  <meta property="og:image" content="assets/images/robot-graphite.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Felipi Guimarães — Engenheiro de Software">
+  <meta
+    name="twitter:description"
+    content="Portfólio interativo em rede neural de Felipi Guimarães: Back-End, Python, Automação, Cloud AWS, Liderança Operacional e UI/UX."
+  >
+  <meta name="twitter:image" content="assets/images/robot-graphite.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="src/styles/main.css?v=20261222h">
+</head>
+<body data-scene-state="idle">
+  <a class="skip-link" id="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <!-- Portal cinematográfico de abertura (estilo 4K + vídeo de travessia) -->
+  <div
+    class="intro-portal"
+    id="intro-portal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="intro-portal-title"
+    hidden
+  >
+    <img
+      class="intro-portal-backdrop"
+      id="intro-portal-backdrop"
+      src="assets/images/intro-portal-robot-4k.jpg?v=20261222"
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+    >
+
+    <canvas
+      class="intro-portal-canvas"
+      id="intro-portal-canvas"
+      aria-hidden="true"
+    ></canvas>
+
+    <div class="intro-portal-scrim" aria-hidden="true"></div>
+    <div class="intro-portal-ambient-ring" aria-hidden="true"></div>
+    <div class="intro-portal-ring-flash" aria-hidden="true"></div>
+
+    <div class="intro-portal-telemetry" id="intro-portal-telemetry" aria-hidden="true">
+      <div class="intro-boot-header">
+        <span class="intro-boot-dots"><i></i><i></i><i></i></span>
+        <span class="intro-boot-path">~/felipi/boot.sh</span>
+      </div>
+      <div class="intro-boot-log" id="intro-telemetry-log">&gt; [1/4] init runtime(python=3.12, aws) ...</div>
+      <div class="intro-boot-track"><span class="intro-boot-fill"></span></div>
+      <div class="intro-boot-foot">
+        <div class="intro-boot-pct-wrap">
+          <span class="intro-telemetry-num" id="intro-telemetry-num">00</span><span class="intro-telemetry-pct">%</span>
+        </div>
+        <span class="intro-telemetry-status" id="intro-telemetry-status">COMPILANDO SISTEMA</span>
+        <span class="intro-boot-cursor">█</span>
+      </div>
+    </div>
+
+    <div class="intro-portal-stage">
+      <div class="intro-portal-content" id="intro-portal-content">
+        <p class="intro-portal-kicker" id="intro-portal-kicker">
+          <span class="intro-kicker-dot" aria-hidden="true"></span>
+          <span>ENGENHEIRO DE SOFTWARE &amp; IA</span>
+        </p>
+        <h2 class="intro-portal-title" id="intro-portal-title" data-text="FELIPI GUIMARÃES">FELIPI GUIMARÃES</h2>
+        <p class="intro-portal-subtitle" id="intro-portal-subtitle">
+          CONSTRUINDO EXPERIÊNCIAS DIGITAIS, SISTEMAS E IA QUE INSPIRAM O FUTURO
+        </p>
+
+        <div class="intro-portal-cta-block">
+          <button
+            type="button"
+            class="intro-portal-enter-btn"
+            id="intro-portal-enter-btn"
+            aria-label="Acessar portfólio de Felipi Guimarães"
+          >
+            <span class="intro-btn-sheen" aria-hidden="true"></span>
+            <span class="portal-circle-arrow" aria-hidden="true">→</span>
+            <span class="intro-enter-text" id="intro-portal-enter-label">Acessar Portfólio</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-portal-stamp" aria-hidden="true">
+      <svg class="intro-stamp-svg" viewBox="0 0 120 120">
+        <defs>
+          <path id="intro-stamp-circle" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+        </defs>
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(239, 35, 60, 0.55)" stroke-width="1" />
+        <circle cx="60" cy="60" r="24" fill="none" stroke="rgba(239, 35, 60, 0.45)" stroke-width="1" />
+        <text fill="#ff8f9b" font-size="7.4" font-weight="600" letter-spacing="1.8">
+          <textPath href="#intro-stamp-circle">AVAILABLE • AWS RE/START • ENG. DE SOFTWARE • </textPath>
+        </text>
+        <circle cx="60" cy="60" r="14" fill="none" stroke="rgba(255, 196, 204, 0.72)" stroke-width="1" />
+        <ellipse cx="60" cy="60" rx="6.5" ry="14" fill="none" stroke="rgba(255, 196, 204, 0.65)" stroke-width="0.9" />
+        <line x1="46" y1="60" x2="74" y2="60" stroke="rgba(255, 196, 204, 0.65)" stroke-width="0.9" />
+      </svg>
+    </div>
+
+    <div class="intro-portal-bottombar">
+      <div class="intro-bottom-right">
+        <div class="intro-portal-socials" aria-label="Canais diretos">
+          <a
+            href="https://github.com/felipihenriques"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="intro-social-link"
+            aria-label="GitHub"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2z" />
+            </svg>
+          </a>
+          <a
+            href="https://wa.me/5583991076606"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="intro-social-link"
+            aria-label="WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </a>
+          <a
+            href="mailto:feelipi.net@gmail.com"
+            class="intro-social-link"
+            aria-label="E-mail"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <polyline points="3 7 12 13 21 7" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="intro-portal-bottom-arrows" aria-hidden="true">
+          <span>←</span>
+          <span>→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fundo futurista: Opção 3 Cyber Horizon Orbital + orbes flutuantes + partículas & fragmentos 3D em WebGL -->
+  <div class="bg-layers" aria-hidden="true">
+    <div class="bg-horizon-image"></div>
+    <div class="bg-ambient-orbs">
+      <span class="ambient-orb ambient-orb--alpha"></span>
+      <span class="ambient-orb ambient-orb--beta"></span>
+    </div>
+    <canvas class="bg-futuristic-canvas" id="bg-futuristic-canvas"></canvas>
+  </div>
+
+  <!-- Cabeçalho com acesso direto às seções -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button
+        type="button"
+        class="brand-button"
+        id="brand-home-btn"
+        aria-label="Voltar ao início da cena de Felipi Guimarães"
+      >
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">Felipi Guimarães</span>
+      </button>
+
+      <div class="header-right-group">
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><button type="button" class="nav-link is-active" data-nav-action="idle">Início</button></li>
+            <li hidden aria-hidden="true"><button type="button" class="nav-link" data-nav-action="network" tabindex="-1">Rede Neural</button></li>
+            <li class="nav-divider" aria-hidden="true"></li>
+            <li><button type="button" class="nav-link" data-nav-section="sobre">Sobre</button></li>
+            <li><button type="button" class="nav-link" data-nav-section="jornada">Jornada</button></li>
+            <li><button type="button" class="nav-link" data-nav-section="habilidades">Habilidades</button></li>
+            <li><button type="button" class="nav-link" data-nav-section="lideranca">Liderança</button></li>
+            <li><button type="button" class="nav-link" data-nav-section="projetos">Projetos</button></li>
+            <li><button type="button" class="nav-link" data-nav-section="contato">Contato</button></li>
+          </ul>
+        </nav>
+
+        <div class="header-controls" aria-label="Preferências de navegação, som e idioma">
+          <button
+            type="button"
+            class="header-control-btn palette-toggle-btn"
+            id="palette-toggle-btn"
+            aria-label="Abrir navegação rápida (Ctrl+K)"
+            hidden
+          >
+            <svg class="palette-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <span class="palette-btn-label" id="palette-btn-label">Atalho</span>
+            <kbd class="palette-kbd" aria-hidden="true">Ctrl+K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="header-control-btn sound-toggle-btn"
+            id="sound-toggle-btn"
+            aria-pressed="true"
+            aria-label="Desativar sons de toque"
+          >
+            <span class="sound-eq" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />
+            </svg>
+            <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+            <span class="control-label" id="sound-toggle-label">Som</span>
+          </button>
+
+          <button
+            type="button"
+            class="header-control-btn lang-toggle-btn"
+            id="lang-toggle-btn"
+            data-lang="pt"
+            aria-label="Traduzir site para inglês"
+          >
+            <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="3.6" y1="9" x2="20.4" y2="9" />
+              <line x1="3.6" y1="15" x2="20.4" y2="15" />
+              <path d="M12 3a14 14 0 0 0 0 18" />
+              <path d="M12 3a14 14 0 0 1 0 18" />
+            </svg>
+            <span class="lang-pill-seg is-active" data-lang-code="pt">PT</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-pill-seg" data-lang-code="en">EN</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Abrir menu de navegação"
+        >
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell">
+    <section class="hero-stage" id="hero-stage" aria-labelledby="hero-name">
+      <div class="opening-scene">
+        <!-- Coluna esquerda: apresentação + cartão ~/felipi/developer.py -->
+        <div class="hero-left-column">
+          <div class="hero-copy">
+            <div class="hero-avatar-wrap" id="hero-avatar-wrap">
+              <img
+                src="assets/images/felipi-avatar.jpg"
+                alt="Foto de perfil de Felipi Guimarães"
+                class="hero-avatar"
+                id="hero-avatar"
+                width="74"
+                height="74"
+              >
+            </div>
+
+            <p class="hero-eyebrow" id="hero-eyebrow-wrap">
+              <span class="eyebrow-square" aria-hidden="true"></span>
+              <span id="hero-eyebrow"></span>
+            </p>
+            <h1 class="hero-name" id="hero-name"></h1>
+            <p class="hero-summary" id="hero-summary"></p>
+
+            <div class="hero-metrics" id="hero-stats" aria-label="Indicadores principais"></div>
+            <div class="hero-languages" id="hero-languages" aria-label="Idiomas"></div>
+          </div>
+
+          <!-- Bloco de código ~/felipi/developer.py -->
+          <div class="hero-code-wrap">
+            <div class="code-card" id="hero-code-card" aria-label="Resumo em código Python do desenvolvedor">
+              <div class="code-card-bar">
+                <div class="code-bar-left">
+                  <span class="code-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span class="code-path" id="hero-code-path"></span>
+                </div>
+                <button
+                  type="button"
+                  class="copy-code-btn"
+                  id="copy-code-btn"
+                  aria-label="Copiar código Python para a área de transferência"
+                >
+                  Copiar
+                </button>
+              </div>
+              <pre class="code-block"><code id="hero-code-content"></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Área interativa unificada: robô humanoide de corpo inteiro articulado + cérebro + rede neural -->
+        <div class="scene-visual-stage" id="robot-network-zone">
+          <div class="network-toolbar" id="network-toolbar" hidden aria-hidden="true">
+            <span class="network-pin-badge" id="network-pin-badge">Rede fixada</span>
+            <button
+              type="button"
+              class="ghost-button close-network-btn"
+              id="close-network-btn"
+              aria-label="Fechar rede neural e recolher o cérebro entre as mãos"
+            >
+              <span aria-hidden="true">✕</span>
+              <span id="close-network-label">Fechar rede</span>
+            </button>
+          </div>
+
+          <!-- Camada SVG de conexões curvas e pulsos contínuos -->
+          <svg
+            class="hologram-wires-svg"
+            id="hologram-wires-svg"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          ></svg>
+
+          <!-- Camada dos nós interativos (botões reais) -->
+          <div
+            class="network-nodes-layer"
+            id="network-nodes-layer"
+            role="group"
+            aria-label="Menu em rede neural do portfólio"
+          ></div>
+
+          <!-- Palco do robô humanoide Eclipse Executive (Three.js PBR + fallback 2D) -->
+          <div class="robot-frame" id="robot-frame">
+            <!-- Camada 1: Robô humanoide grafite original com camadas independentes -->
+            <div class="robot-character-layer" id="robot-character-layer">
+              <div class="robot-idle-sway">
+                <img
+                  src="assets/images/robot-obsidian-crimson-4k.png?v=20261222"
+                  alt="Robô humanoide em obsidiana brilhante com visor duplo carmesim e mão aberta projetando o cérebro holográfico"
+                  class="robot-image"
+                  id="robot-image"
+                  width="2880"
+                  height="2160"
+                >
+
+                <!-- Camada 2: Reflexo de luz independente sobre o visor escuro -->
+                <div class="visor-glint-layer" id="visor-glint-layer" aria-hidden="true">
+                  <span class="visor-sheen"></span>
+                  <span class="visor-ambient-glow"></span>
+                </div>
+
+                <!-- Pulso discreto no LED vertical do peito -->
+                <div class="chest-led-aura" aria-hidden="true"></div>
+
+              </div>
+            </div>
+
+            <!-- Feixe holográfico volumétrico saindo da palma aberta até o cérebro -->
+            <div class="palm-projection-rays" aria-hidden="true"></div>
+            <div class="palm-projection-glow" aria-hidden="true"></div>
+
+            <!-- Camada 3: Cérebro em constelação lateral segurado entre as mãos -->
+            <div class="brain-layer" id="brain-layer">
+              <div class="brain-motion-shell" id="brain-motion-shell">
+                <span class="brain-pulse-wave" aria-hidden="true"></span>
+                <span class="brain-core-aura" aria-hidden="true"></span>
+
+                <button
+                  type="button"
+                  class="brain-hotspot"
+                  id="brain-hotspot"
+                  aria-expanded="false"
+                  aria-label="Fixar ou fechar a rede neural projetada pelo cérebro"
+                >
+                  <span class="brain-hotspot-ring" aria-hidden="true"></span>
+                  <canvas class="brain-webgl-canvas" id="brain-webgl-canvas" aria-hidden="true"></canvas>
+                  <span class="realistic-brain-mask" id="brain-visual-mask" aria-hidden="true">
+                    <video
+                      class="hologram-brain-video"
+                      id="hologram-brain-video"
+                      src="assets/videos/hologram-brain.mp4"
+                      poster="assets/images/hologram-brain-crimson.png"
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      preload="auto"
+                    ></video>
+                    <img
+                      class="hologram-brain-hd"
+                      id="hologram-brain-hd"
+                      src="assets/images/hologram-brain-crimson.png"
+                      alt=""
+                      width="2048"
+                      height="2048"
+                    >
+                  </span>
+                  <span class="brain-interact-hint" id="brain-interact-hint">Explorar Rede Neural</span>
+                  <span class="sr-only">Ativar ou fixar rede neural</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL DA SEÇÃO SOBRE A CENA -->
+    <section
+      class="section-panel-backdrop"
+      id="section-panel-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="panel-title"
+      hidden
+    >
+      <article
+        class="section-panel"
+        id="section-panel"
+        tabindex="-1"
+      >
+        <div class="panel-header">
+          <button type="button" class="ghost-button" id="back-to-network-btn">
+            <span aria-hidden="true">←</span>
+            <span id="back-to-network-label">Voltar à rede</span>
+          </button>
+          <nav class="panel-quick-nav" id="panel-quick-nav" aria-label="Atalhos de seção" hidden aria-hidden="true"></nav>
+        </div>
+
+        <div class="panel-heading-group">
+          <div class="panel-icon-badge" id="panel-icon-badge" aria-hidden="true"></div>
+          <div>
+            <p class="panel-kicker" id="panel-kicker"></p>
+            <h2 class="panel-title" id="panel-title"></h2>
+            <p class="panel-subtitle" id="panel-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="panel-body" id="panel-body"></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Command Palette (Ctrl/Cmd + K) -->
+  <div
+    class="command-palette-backdrop"
+    id="command-palette-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="palette-title"
+    hidden
+  >
+    <div class="command-palette" id="command-palette">
+      <div class="command-palette-header">
+        <span class="command-palette-title" id="palette-title">Navegação Neural Rápida</span>
+        <button
+          type="button"
+          class="command-palette-esc"
+          id="command-palette-close"
+          aria-label="Fechar navegação rápida"
+        >
+          ESC
+        </button>
+      </div>
+      <div class="command-palette-input-wrap">
+        <svg class="command-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+        <input
+          type="text"
+          class="command-palette-input"
+          id="command-palette-input"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Digite uma seção ou ação..."
+          aria-label="Filtrar atalhos do portfólio"
+        >
+      </div>
+      <ul class="command-palette-list" id="command-palette-list" role="listbox" aria-label="Atalhos disponíveis"></ul>
+      <div class="command-palette-footer" id="command-palette-hint">
+        Use ↑↓ para navegar · Enter para abrir · Esc para fechar
+      </div>
+    </div>
+  </div>
+
+  <!-- Visualização ampliada das telas de projeto -->
+  <div
+    class="image-lightbox"
+    id="image-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visualização ampliada de tela do projeto"
+    hidden
+  >
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter" id="lightbox-counter">1 / 3</span>
+      <div class="lightbox-topbar-actions">
+        <button
+          type="button"
+          class="ghost-button lightbox-zoom-btn"
+          id="lightbox-zoom-btn"
+          aria-pressed="false"
+        >
+          <span id="lightbox-zoom-label">Ampliar 2×</span>
+        </button>
+        <button
+          type="button"
+          class="ghost-button lightbox-close-btn"
+          id="lightbox-close-btn"
+          aria-label="Fechar visualização ampliada"
+        >
+          <span aria-hidden="true">✕</span>
+          <span id="lightbox-close-label">Fechar imagem</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage">
+      <button
+        type="button"
+        class="lightbox-nav-btn"
+        id="lightbox-prev-btn"
+        aria-label="Tela anterior"
+      >
+        ‹
+      </button>
+      <figure class="lightbox-figure">
+        <div class="lightbox-scroll-stage" id="lightbox-scroll-stage">
+          <img src="" alt="" class="lightbox-img" id="lightbox-img">
+        </div>
+        <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+      </figure>
+      <button
+        type="button"
+        class="lightbox-nav-btn"
+        id="lightbox-next-btn"
+        aria-label="Próxima tela"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- Cursor óptico magnético minimalista (desktop com mouse apenas) -->
+  <div class="optical-cursor" id="optical-cursor" aria-hidden="true"></div>
+
+  <script src="src/data/portfolio.js?v=20261222"></script>
+  <script src="src/js/neural-map.js?v=20261222"></script>
+  <script src="src/js/app.js?v=20261222"></script>
+</body>
+</html>
+
