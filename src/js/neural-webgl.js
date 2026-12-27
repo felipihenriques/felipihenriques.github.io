@@ -297,8 +297,11 @@ export function mountNeuralCoreWebGL(options) {
   brainGroup.add(orbitRing2);
 
   function getDprLimit() {
-    if (currentTier === "HIGH") return Math.min(window.devicePixelRatio || 1, 3.0);
-    if (currentTier === "BALANCED") return Math.min(window.devicePixelRatio || 1, 2.0);
+    const isMobile = (window.innerWidth || 1280) < 768;
+    const raw = window.devicePixelRatio || 1;
+    if (isMobile) return Math.min(raw, 1.5);
+    if (currentTier === "HIGH") return Math.min(raw, 2.0);
+    if (currentTier === "BALANCED") return Math.min(raw, 1.6);
     return 1;
   }
 

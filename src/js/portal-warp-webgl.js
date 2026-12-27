@@ -21,8 +21,8 @@ export function startPortalWarpWebGL(options) {
 
   const isMobile = (window.innerWidth || 1280) < 768;
   const dpr = isMobile
-    ? Math.min(window.devicePixelRatio || 1, 2.2)
-    : Math.min(window.devicePixelRatio || 1, 3.0);
+    ? Math.min(window.devicePixelRatio || 1, 1.5)
+    : Math.min(window.devicePixelRatio || 1, 2.0);
 
   const renderer = new THREE.WebGLRenderer({
     canvas: canvas,

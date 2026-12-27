@@ -139,6 +139,8 @@
   let activeSectionId = null;
   let sectionOrigin = "network"; // 'network' | 'nav'
   let activeSkillFilter = "all";
+  let activeEngTab = "effects";
+  let activeEngEffect = 0;
   let lastTriggerEl = null;
   let hoverCloseTimer = null;
   let lastPointerType = "mouse";
@@ -500,6 +502,11 @@
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     );
+  }
+
+  function isSaveDataMode() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return Boolean(conn && conn.saveData);
   }
 
   function syncVideoPlayback(videoEl, paused) {
@@ -949,8 +956,8 @@
       window.addEventListener("resize", drawStaticFallback);
     }
 
-    if (supportsWebGLContext() && !prefersReducedMotion()) {
-      const bgModuleUrl = new URL("src/js/bg-futuristic-webgl.js?v=20261222", document.baseURI).href;
+    if (supportsWebGLContext() && !prefersReducedMotion() && !isSaveDataMode()) {
+      const bgModuleUrl = new URL("src/js/bg-futuristic-webgl.js?v=20261226", document.baseURI).href;
       import(bgModuleUrl)
         .then(function (mod) {
           if (!mod || typeof mod.mountFuturisticBackdropWebGL !== "function") {
@@ -1066,11 +1073,18 @@
 
   function initNeuralWebGLCore() {
     applyAdaptiveTier(detectAdaptiveTier());
-    if (neuralWebGL || activeTier === "SAFE_2D" || !brainWebGLCanvas || !supportsWebGLContext() || prefersReducedMotion()) {
+    if (
+      neuralWebGL ||
+      activeTier === "SAFE_2D" ||
+      !brainWebGLCanvas ||
+      !supportsWebGLContext() ||
+      prefersReducedMotion() ||
+      isSaveDataMode()
+    ) {
       syncHudLabels();
       return;
     }
-    const neuralModuleUrl = new URL("src/js/neural-webgl.js?v=20261222", document.baseURI).href;
+    const neuralModuleUrl = new URL("src/js/neural-webgl.js?v=20261226", document.baseURI).href;
     import(neuralModuleUrl)
       .then(function (mod) {
         if (!mod || typeof mod.mountNeuralCoreWebGL !== "function" || neuralWebGL) return;
@@ -1450,6 +1464,99 @@
     }
   }
 
+  function renderEngLabBody(lab) {
+    if (!lab) return "";
+    const lbl = lab.labels || {};
+    let html =
+      '<div class="eng-lab-header">' +
+      '<span class="eng-lab-kicker">' + escapeHtml(lab.kicker) + "</span>" +
+      '<h3 class="eng-lab-heading">' + escapeHtml(lab.title) + "</h3>" +
+      '<div class="eng-lab-tabs" role="tablist" aria-label="' + escapeHtml(lab.title) + '">';
+
+    (lab.tabs || []).forEach(function (tab) {
+      const isOn = activeEngTab === tab.id;
+      html +=
+        '<button type="button" role="tab" aria-selected="' + String(isOn) + '" class="eng-tab-btn' +
+        (isOn ? " is-active" : "") + '" data-eng-tab="' + escapeHtml(tab.id) + '">' +
+        escapeHtml(tab.label) +
+        "</button>";
+    });
+    html += "</div></div>";
+
+    if (activeEngTab === "effects") {
+      const effects = lab.effects || [];
+      const idx = Math.max(0, Math.min(effects.length - 1, activeEngEffect));
+      const ef = effects[idx];
+      if (ef) {
+        html += '<div class="eng-effect-pills" role="group">';
+        effects.forEach(function (item, i) {
+          html +=
+            '<button type="button" class="eng-effect-pill' + (i === idx ? " is-active" : "") +
+            '" data-eng-effect="' + i + '">' + escapeHtml(item.name) + "</button>";
+        });
+        html += "</div>";
+
+        html +=
+          '<div class="eng-effect-stage">' +
+          '<div class="eng-effect-meta">' +
+          '<span class="eng-badge eng-badge--diff">' + escapeHtml(lbl.difficulty + " " + ef.difficulty) + "</span>" +
+          '<span class="eng-badge eng-badge--ok">' + escapeHtml(lbl.confidence + " " + ef.confidence) + "</span>" +
+          '<span class="eng-loc-text"><strong>' + escapeHtml(lbl.location) + "</strong> " + escapeHtml(ef.location) + "</span>" +
+          "</div>" +
+          '<h4 class="eng-effect-title">' + escapeHtml(ef.name) + "</h4>" +
+          '<div class="eng-three-cols">' +
+          '<div class="eng-box"><h5>' + escapeHtml(lbl.descTitle) + "</h5><p>" + escapeHtml(ef.description) + "</p><p class=\"eng-subline\">" + escapeHtml(ef.interaction) + "</p></div>" +
+          '<div class="eng-box"><h5>' + escapeHtml(lbl.techTitle) + "</h5><p><strong>" + escapeHtml(ef.techApplied) + "</strong></p><p class=\"eng-subline\">" + escapeHtml(ef.techStructure) + "</p></div>" +
+          '<div class="eng-box"><h5>' + escapeHtml(lbl.explainTitle) + "</h5><p>" + escapeHtml(ef.explanation) + '</p><div class="eng-tags">' +
+          (ef.tags || []).map(function (t) { return "<span>" + escapeHtml(t) + "</span>"; }).join("") +
+          "</div></div></div>" +
+          '<div class="eng-two-cols">' +
+          '<div class="eng-left-col">' +
+          '<div class="eng-box"><h5>' + escapeHtml(lbl.stepsTitle) + '</h5><ul class="eng-steps-list">' +
+          (ef.steps || []).map(function (s, n) { return "<li><span>" + (n + 1) + ".</span> " + escapeHtml(s) + "</li>"; }).join("") +
+          "</ul></div>" +
+          '<div class="eng-box eng-audit-box">' +
+          "<p><span class=\"eng-tag-resp\">" + escapeHtml(lbl.resp) + "</span> " + escapeHtml(ef.respNote) + "</p>" +
+          "<p><span class=\"eng-tag-perf\">" + escapeHtml(lbl.perf) + "</span> " + escapeHtml(ef.perfNote) + "</p>" +
+          "<p><span class=\"eng-tag-a11y\">" + escapeHtml(lbl.a11y) + "</span> " + escapeHtml(ef.a11yNote) + "</p>" +
+          "<p><span class=\"eng-tag-imp\">" + escapeHtml(lbl.imp) + "</span> " + escapeHtml(ef.impNote) + "</p>" +
+          "</div></div>" +
+          '<div class="eng-box eng-code-box">' +
+          '<div class="eng-code-top"><span>' + escapeHtml(lbl.codeTitle) + '</span><button type="button" class="copy-code-btn eng-copy-btn" data-eng-copy="' + idx + '">' + escapeHtml(lab.copyCodeLabel) + "</button></div>" +
+          "<pre><code>" + escapeHtml(ef.code) + "</code></pre>" +
+          "</div></div></div>";
+      }
+    } else if (activeEngTab === "stack") {
+      html += '<div class="eng-table-wrap"><table class="eng-stack-table"><thead><tr>';
+      (lab.stackColumns || []).forEach(function (col) {
+        html += "<th>" + escapeHtml(col) + "</th>";
+      });
+      html += "</tr></thead><tbody>";
+      (lab.stackRows || []).forEach(function (row) {
+        html +=
+          "<tr>" +
+          '<td><strong>' + escapeHtml(row.name) + '</strong><span class="eng-row-cat">' + escapeHtml(row.category) + "</span></td>" +
+          "<td><p>" + escapeHtml(row.role) + '</p><span class="eng-row-sub">' + escapeHtml(row.location) + "</span></td>" +
+          "<td><p>" + escapeHtml(row.how) + '</p><span class="eng-row-sub">' + escapeHtml(row.impl) + "</span></td>" +
+          '<td><span class="eng-pro">' + escapeHtml(row.pros) + '</span><span class="eng-con">' + escapeHtml(row.cons) + "</span></td>" +
+          '<td><span class="eng-badge eng-badge--ok">' + escapeHtml(row.status) + "</span></td>" +
+          "</tr>";
+      });
+      html += "</tbody></table></div>";
+    } else {
+      html +=
+        '<div class="eng-arch-grid">' +
+        '<div class="eng-box"><h5>' + escapeHtml(lbl.obsTitle) + '</h5><pre class="eng-json-pre"><code>' + escapeHtml(lab.archObservedJson) + "</code></pre></div>" +
+        '<div class="eng-box"><h5>' + escapeHtml(lbl.propTitle) + '</h5><pre class="eng-tree-pre"><code>' + escapeHtml(lab.archTreeCode) + '</code></pre><div class="eng-folder-list">' +
+        (lab.archFolders || []).map(function (f) {
+          return '<div class="eng-folder-row"><code>' + escapeHtml(f.path) + "</code><span>" + escapeHtml(f.desc) + "</span></div>";
+        }).join("") +
+        "</div></div></div>";
+    }
+
+    return html;
+  }
+
   function renderSectionBody(sectionId) {
     const sec = data.sections[sectionId];
     if (!sec) return;
@@ -1611,6 +1718,9 @@
         html += "</ul></div>";
       });
       html += "</div>";
+      if (sec.engLab) {
+        html += '<section class="eng-lab is-stagger-item" id="eng-lab" style="--stagger-idx:3">' + renderEngLabBody(sec.engLab) + "</section>";
+      }
     } else if (sectionId === "lideranca") {
       if (sec.summary) {
         html += '<div class="prose-stack"><p>' + escapeHtml(sec.summary) + "</p></div>";
@@ -2182,6 +2292,54 @@
           activeSkillFilter === "all" || card.getAttribute("data-skill-group") === activeSkillFilter;
         card.classList.toggle("is-filtered-out", !match);
       });
+      return;
+    }
+
+    const engTabBtn = event.target.closest("[data-eng-tab]");
+    if (engTabBtn) {
+      event.stopPropagation();
+      SoundFX.tap();
+      activeEngTab = engTabBtn.getAttribute("data-eng-tab") || "effects";
+      const engLabEl = document.getElementById("eng-lab");
+      const habilidadesSec = data.sections && data.sections.habilidades;
+      if (engLabEl && habilidadesSec && habilidadesSec.engLab) {
+        engLabEl.innerHTML = renderEngLabBody(habilidadesSec.engLab);
+      }
+      return;
+    }
+
+    const engEffectBtn = event.target.closest("[data-eng-effect]");
+    if (engEffectBtn) {
+      event.stopPropagation();
+      SoundFX.tap();
+      activeEngEffect = Number(engEffectBtn.getAttribute("data-eng-effect")) || 0;
+      const engLabEl = document.getElementById("eng-lab");
+      const habilidadesSec = data.sections && data.sections.habilidades;
+      if (engLabEl && habilidadesSec && habilidadesSec.engLab) {
+        engLabEl.innerHTML = renderEngLabBody(habilidadesSec.engLab);
+      }
+      return;
+    }
+
+    const engCopyBtn = event.target.closest("[data-eng-copy]");
+    if (engCopyBtn) {
+      event.stopPropagation();
+      const habilidadesSec = data.sections && data.sections.habilidades;
+      const lab = habilidadesSec && habilidadesSec.engLab;
+      const efIdx = Number(engCopyBtn.getAttribute("data-eng-copy")) || 0;
+      const ef = lab && lab.effects && lab.effects[efIdx];
+      if (ef && ef.code) {
+        spawnClickWave(event.clientX, event.clientY);
+        copyPlainText(ef.code, function () {
+          SoundFX.tap();
+          engCopyBtn.textContent = lab.copiedCodeLabel || "Copiado";
+          engCopyBtn.classList.add("is-copied");
+          window.setTimeout(function () {
+            engCopyBtn.textContent = lab.copyCodeLabel || "Copiar";
+            engCopyBtn.classList.remove("is-copied");
+          }, 1800);
+        });
+      }
       return;
     }
 
@@ -3088,8 +3246,8 @@
     activePortalAudio = SoundFX.portalWarp(warpDurationMs / 1000);
     introSafetyTimer = setTimeout(exitIntroPortal, warpDurationMs + 1400);
 
-    if (introPortalCanvas && supportsWebGLContext()) {
-      const warpUrl = new URL("src/js/portal-warp-webgl.js?v=20261222b", document.baseURI).href;
+    if (introPortalCanvas && supportsWebGLContext() && !prefersReducedMotion() && !isSaveDataMode()) {
+      const warpUrl = new URL("src/js/portal-warp-webgl.js?v=20261226", document.baseURI).href;
       import(warpUrl)
         .then(function (mod) {
           if (introState !== "playing") return;

@@ -27,7 +27,7 @@ export function mountFuturisticBackdropWebGL(options) {
   const isMobile = (window.innerWidth || 1280) < 768;
   function getDpr() {
     const raw = window.devicePixelRatio || 1;
-    return isMobile ? Math.min(raw, 2) : Math.min(raw, 2.5);
+    return isMobile ? Math.min(raw, 1.5) : Math.min(raw, 2.0);
   }
 
   const renderer = new THREE.WebGLRenderer({
