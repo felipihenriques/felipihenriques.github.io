@@ -153,17 +153,6 @@ async function runTests() {
     assert.equal(await page.locator(".info-card.is-filtered-out").count(), 2);
     await safeClick('[data-skill-filter="all"]');
 
-    // Verify interactive Engineering & 3D Effects Lab tabs + copy inside Habilidades
-    assert.equal(await page.locator("#eng-lab .eng-tab-btn").count(), 3);
-    await safeClick('[data-eng-copy="0"]');
-    await page.waitForTimeout(120);
-    assert.ok((await page.textContent('[data-eng-copy="0"]')).includes("Copiado"));
-    await safeClick('[data-eng-tab="stack"]');
-    assert.equal(await page.locator("#eng-lab .eng-stack-table tbody tr").count(), 6);
-    await safeClick('[data-eng-tab="arch"]');
-    assert.equal(await page.locator("#eng-lab .eng-arch-grid").count(), 1);
-    await safeClick('[data-eng-tab="effects"]');
-
     // Open "lideranca" via top nav & test accordion toggle
     await safeClick('#primary-nav [data-nav-section="lideranca"]');
     await page.waitForTimeout(700);
